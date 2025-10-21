@@ -1,0 +1,1427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FINAL TEST</title>
+    <style>
+body { 
+    font-family: 'Arial', sans-serif; 
+    margin: 0; 
+    padding: 0; 
+    background-color: #e9ecef;
+}
+
+.container {
+    max-width: 700px; 
+    margin: 50px auto; 
+    padding: 30px; 
+    background: rgb(251, 246, 246); 
+    border-radius: 10px; 
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.header {
+    text-align: center; 
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #007bff;
+}
+
+.header h2 { 
+    color: #007bff; 
+    font-size: 28px; 
+    margin: 0;
+    font-weight: bold;
+}
+
+.header p { 
+    margin: 5px 0; 
+    color: #666; 
+    font-size: 16px; 
+}
+
+.timer {
+    text-align: center;
+    font-size: 20px;
+    font-weight: bold;
+    color: #dc3545;
+    margin-bottom: 20px;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 24px;
+    color: #007bff;
+    margin: 20px 0;
+    font-weight: bold;
+}
+
+.question, .info-section { 
+    display: none;
+    margin-bottom: 20px;
+    padding: 20px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    background: #f8f9fa;
+    transition: background 0.3s;
+}
+
+.question:hover, .info-section:hover {
+    background: #e2e6ea;
+}
+
+.question p {
+    margin-bottom: 10px; /* Reduced margin for question text */
+}
+
+.option {
+    margin: 5px 0; /* Reduced margin for options */
+}
+
+.option-btn {
+    padding: 10px 15px;
+    background: #007bff; /* Default button color */
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    width: 100%; /* Full width for buttons */
+    transition: background 0.3s, transform 0.2s;
+}
+
+.option-btn:hover {
+    background: #0056b3; 
+    transform: translateY(-2px);
+}
+
+.option-btn.selected {
+    background: red;
+}
+
+/* Word Theme - Blue */
+.option-btn.selected {
+    background-color: #004690 !important; /* darker blue */
+    border-color: #0056b3 !important;
+}
+
+/* Excel Theme - Green */
+.excel-option-btn.selected {
+    background-color: #136325 !important; /* darker green */
+    border-color: #1e7e34 !important;
+}
+
+/* PowerPoint Theme - Orange */
+.ppt-option-btn.selected {
+    background-color: #9f5902 !important; /* darker orange */
+    border-color: #cc6f00 !important;
+}
+
+.btn {
+    padding: 10px 15px;
+    background: #17afeb; /* Default button color */
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+    font-size: 16px;
+    margin-top: 10px;
+    transition: background 0.3s, transform 0.2s;
+    width: 100%; /* Full width for buttons */
+}
+
+.btn:hover { 
+    background: #018ac0; /* Darker shade for hover effect */
+    transform: translateY(-2px);
+}
+
+.result-card {
+    display: none;
+    text-align: left;
+    font-size: 18px;
+    font-weight: bold;
+    margin-top: 20px;
+    color: #333;
+    background: #f8f9fa;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    border: 1px solid #007bff; /* Border for result card */
+}
+
+.result-card h3 {
+    color: #007bff; /* Header color for result card */
+    margin-bottom: 15px;
+}
+
+.correct {
+    color: #28a745; /* Green for correct answers */
+}
+
+.incorrect {
+    color: #006eff; /* Red for incorrect answers */
+}
+
+.confirm-box {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: white;
+    padding: 20px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    text-align: center;
+    border-radius: 10px;
+    z-index: 1000;
+}
+
+.confirm-box button {
+    margin: 10px;
+    padding: 10px 15px;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+    font-size: 16px;
+    transition: background 0.3s, transform 0.2s;
+}
+
+.confirm-yes { 
+    background: #28a745; 
+    color: white; 
+}
+
+.confirm-yes:hover { 
+    background: #218838; 
+    transform: translateY(-2px);
+}
+
+.confirm-no { 
+    background: #dc3545; 
+    color: white; 
+}
+
+.confirm-no:hover { 
+    background: #c82333; 
+    transform: translateY(-2px);
+}
+
+input[type="text"], input[type="date"] {
+    margin-top: 10px;
+    padding: 10px;
+    width: calc(100% - 22px);
+    border: 1px solid #ced4da;
+    border-radius: 5px;
+    font-size: 16px;
+    transition: border 0.3s;
+}
+
+input[type="text"]:focus, input[type="date"]:focus {
+    border-color: #007bff;
+    outline: none;
+}
+
+#error-message {
+    display: none;
+    padding: 10px;
+    border: 1px solid #dc3545;
+    border-radius: 5px;
+    background-color: #f8d7da;
+    color: #dc3545;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+#error-message i {
+    margin-right: 5px;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 24px;
+    color: #007bff;
+    margin: 20px 0;
+    font-weight: bold;
+    position: relative;
+}
+
+.section-title::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #007bff;
+    opacity: 0.2;
+    z-index: -1;
+    border-radius: 10px;
+}
+
+#excelTitle {
+    color: #28a745;
+}
+
+#excelTitle::before {
+    background-color: #28a745;
+}
+
+#powerpointTitle {
+    color: #ff8c00;
+}
+
+#powerpointTitle::before {
+    background-color: #ff8c00;
+}
+
+/* Excel Option Button Styles */
+.excel-option-btn {
+    padding: 10px 15px;
+    background: #28a745; /* Excel theme green */
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    width: 100%; /* Full width for buttons */
+    transition: background 0.3s, transform 0.2s;
+}
+
+.excel-option-btn:hover {
+    background: #218838; /* Darker green for hover effect */
+    transform: translateY(-2px);
+}
+
+/* PowerPoint Option Button Styles */
+.ppt-option-btn {
+    padding: 10px 15px;
+    background: #ff8c00; /* PowerPoint theme orange */
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    width: 100%; /* Full width for buttons */
+    transition: background 0.3s, transform 0.2s;
+}
+
+.ppt-option-btn:hover {
+    background: #e07b00; /* Darker orange for hover effect */
+    transform: translateY(-2px);
+}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>COMPUTER COLLEGIATE</h1>
+            <h2>MS OFFICE FINAL TEST</h2>
+            <p><strong>TEACHER:</strong> SIR ADIL</p>
+            <p><strong>SUBJECT:</strong> MS OFFICE</p>
+        </div>
+        <div id="error-message" style="display: none; padding: 10px; border: 1px solid #dc3545; border-radius: 5px; background-color: #f8d7da; color: #dc3545;">
+            <i class="fas fa-exclamation-circle" style="margin-right: 5px;"></i>
+            <span id="error-text"></span>
+        </div>
+<div class="info-section" id="infoSection" style="display:block;">
+    <p><strong>Enter Your Details Before Starting The Test:</strong></p>
+    <label for="studentName">Name:</label>
+    <input type="text" id="studentName" required>
+    <br><br>
+    <label for="testDate">Date:</label>
+    <input type="date" id="testDate" required>
+    <br>
+    <button class="btn" onclick="startTest()">Start Test</button>
+</div>
+
+<div class="timer" id="timer" style="display:none;">Time Left: 01:30:00</div>
+
+<form id="testForm" style="display:none;">
+    <div class="section-title">MS WORD</div>
+    <div class="question" id="q1" style="display:block;">
+        <p>1. Which organization developed Ms Word __________ ?</p>
+        <div class="option">
+            <button type="button" class="option-btn" onclick="selectOption(1, 'Microsoft', this)">Microsoft</button>
+        </div>
+        <div class="option">
+            <button type="button" class="option-btn" onclick="selectOption(1, 'MS Office', this)">MS Office</button>
+        </div>
+        <div class="option">
+            <button type="button" class="option-btn" onclick="selectOption(1, 'MS Word', this)">MS Word</button>
+        </div>
+        <button type="button" class="btn" onclick="nextQuestion(1, 2)">Next</button>
+    </div>
+    <div class="question" id="q2">
+        <p>2. F7 is a short key for __________</p>
+        <input type="text" id="answer2" onkeypress="checkEnter(event, 2)" placeholder="Press Enter to Continue">
+        <br>
+        <!-- <button type="button" class="btn" onclick="nextQuestion(2, 3)">Next</button> -->
+        <button type="button" class="btn" onclick="prevQuestion(2, 1)">Previous</button>
+    </div>
+    <div class="question" id="q3">
+        <p>3. Ms Word is mainly used for __________ type of work?</p>
+        <div class="option">
+            <button type="button" class="option-btn" onclick="selectOption(3, 'Data Entry', this)">Data Entry</button>
+        </div>
+        <div class="option">
+            <button type="button" class="option-btn" onclick="selectOption(3, 'Documentation', this)">Documentation</button>
+        </div>
+        <div class="option">
+            <button type="button" class="option-btn" onclick="selectOption(3, 'Graphic Designing', this)">Graphic Designing</button>
+        </div>
+        <button type="button" class="btn" onclick="nextQuestion(3, 4)">Next</button>
+        <button type="button" class="btn" onclick="prevQuestion(3, 2)">Previous</button>
+    </div>
+    <div class="question" id="q4">
+        <p>4. How many types of Alignments are there __________ ?</p>
+        <div class="option">
+            <button type="button" class="option-btn" onclick="selectOption(4, '2', this)">2</button>
+        </div>
+        <div class="option">
+            <button type="button" class="option-btn" onclick="selectOption(4, '4', this)">4</button>
+        </div>
+        <div class="option">
+            <button type="button" class="option-btn" onclick="selectOption(4, '7', this)">7</button>
+        </div>
+        <div class="option">
+            <button type="button" class="option-btn" onclick="selectOption(4, '5', this)">5</button>
+        </div>
+        <button type="button" class="btn" onclick="nextQuestion(4, 5)">Next</button>
+        <button type="button" class="btn" onclick="prevQuestion(4, 3)">Previous</button>
+    </div>
+    <div class="question" id="q5">
+        <p>5. Which option defines small spacing between texts __________ ?</p>
+        <div class="option">
+            <button type="button" class="option-btn" onclick="selectOption(5, 'Indentation', this)">Indentation</button>
+        </div>
+        <div class="option">
+            <button type="button" class="option-btn" onclick="selectOption(5, 'Line Spacing', this)">Line Spacing</button>
+        </div>
+        <div class="option">
+            <button type="button" class="option-btn" onclick="selectOption(5, 'Margins', this)">Margins</button>
+        </div>
+        <div class="option">
+            <button type="button" class="option-btn" onclick="selectOption(5, 'Spacebar', this)">Spacebar</button>
+        </div>
+        <button type="button" class="btn" onclick="nextQuestion(5, 6)">Next</button>
+        <button type="button" class="btn" onclick="prevQuestion(5, 4)">Previous</button>
+    </div>
+    <div class="question" id="q6">
+        <p>6. Which option defines the Binding space __________ ?</p>
+        <div class="option">
+            <button type="button" class="option-btn" onclick="selectOption(6, 'Print', this)">Print</button>
+        </div>
+        <div class="option">
+            <button type="button" class="option-btn" onclick="selectOption(6, 'Gutter', this)">Gutter</button>
+        </div>
+        <div class="option">
+            <button type="button" class="option-btn" onclick="selectOption(6, 'Format Painter', this)">Format Painter</button>
+        </div>
+        <div class="option">
+            <button type="button" class="option-btn" onclick="selectOption(6, 'None', this)">None</button>
+        </div>
+        <button type="button" class="btn" onclick="nextQuestion(6, 7)">Next</button>
+        <button type="button" class="btn" onclick="prevQuestion(6, 5)">Previous</button>
+    </div>
+    <div class="question" id="q7">
+        <p>7. What is the shortcut key for Increase Font Size __________ ?</p>
+        <div class="option">
+            <button type="button" class="option-btn" onclick="selectOption(7, 'Ctrl + Shift + >', this)">Ctrl + Shift + ></button> 
+        </div>
+        <div class="option">
+            <button type="button" class="option-btn" onclick="selectOption(7, 'Ctrl + J', this)">Ctrl + J</button>
+        </div>
+        <div class="option">
+            <button type="button" class="option-btn" onclick="selectOption(7, 'Ctrl + H', this)">Ctrl + H</button>
+        </div>
+        <div class="option">
+            <button type="button" class="option-btn" onclick="selectOption(7, 'Ctrl + F', this)">Ctrl + F</button>
+        </div>
+        <div class="option">
+            <button type="button" class="option-btn" onclick="selectOption(7, 'Ctrl + X', this)">Ctrl + X</button>
+        </div>
+        <button type="button" class="btn" onclick="nextQuestion(7, 8)">Next</button>
+        <button type="button" class="btn" onclick="prevQuestion(7, 6)">Previous</button>
+    </div>
+    <div class="question" id="q8">
+        <p>8. What is the shortcut key for Justify __________ ?</p>
+        <div class="option">
+            <button type="button" class="option-btn" onclick="selectOption(8, 'Ctrl + Shift + >', this)">Ctrl + Shift + ></button> 
+        </div>
+        <div class="option">
+            <button type="button" class="option-btn" onclick="selectOption(8, 'Ctrl + J', this)">Ctrl + J</button>
+        </div>
+        <div class="option">
+            <button type="button" class="option-btn" onclick="selectOption(8, 'Ctrl + H', this)">Ctrl + H</button>
+        </div>
+        <div class="option">
+            <button type="button" class="option-btn" onclick="selectOption(8, 'Ctrl + F', this)">Ctrl + F</button>
+        </div>
+        <div class="option">
+            <button type="button" class="option-btn" onclick="selectOption(8, 'Ctrl + X', this)">Ctrl + X</button>
+        </div>
+        <button type="button" class="btn" onclick="nextQuestion(8, 9)">Next</button>
+        <button type="button" class="btn" onclick="prevQuestion(8, 7)">Previous</button>
+    </div>
+    <div class="question" id="q9">
+        <p>9. What is the shortcut key for Replace __________ ?</p>
+        <div class="option">
+            <button type="button" class="option-btn" onclick="selectOption(9, 'Ctrl + Shift + >', this)">Ctrl + Shift + ></button> 
+        </div>
+        <div class="option">
+            <button type="button" class="option-btn" onclick="selectOption(9, 'Ctrl + J', this)">Ctrl + J</button>
+        </div>
+        <div class="option">
+            <button type="button" class="option-btn" onclick="selectOption(9, 'Ctrl + H', this)">Ctrl + H</button>
+        </div>
+        <div class="option">
+            <button type="button" class="option-btn" onclick="selectOption(9, 'Ctrl + F', this)">Ctrl + F</button>
+        </div>
+        <div class="option">
+            <button type="button" class="option-btn" onclick="selectOption(9, 'Ctrl + X', this)">Ctrl + X</button>
+        </div>
+        <button type="button" class="btn" onclick="nextQuestion(9, 10)">Next</button>
+        <button type="button" class="btn" onclick="prevQuestion(9, 8)">Previous</button>
+    </div>
+    <div class="question" id="q10">
+        <p>10. What is the shortcut key for Find __________ ?</p>
+        <div class="option">
+            <button type="button" class="option-btn" onclick="selectOption(10, 'Ctrl + Shift + >', this)">Ctrl + Shift + ></button> 
+        </div>
+        <div class="option">
+            <button type="button" class="option-btn" onclick="selectOption(10, 'Ctrl + J', this)">Ctrl + J</button>
+        </div>
+        <div class="option">
+            <button type="button" class="option-btn" onclick="selectOption(10, 'Ctrl + H', this)">Ctrl + H</button>
+        </div>
+        <div class="option">
+            <button type="button" class="option-btn" onclick="selectOption(10, 'Ctrl + F', this)">Ctrl + F</button>
+        </div>
+        <div class="option">
+            <button type="button" class="option-btn" onclick="selectOption(10, 'Ctrl + X', this)">Ctrl + X</button>
+        </div>
+        <button type="button" class="btn" onclick="nextQuestion(10, 11)">Next</button>
+        <button type="button" class="btn" onclick="prevQuestion(10, 9)">Previous</button>
+    </div>
+    <div class="question" id="q11">
+        <p>11. What is the shortcut key for Cut __________ ?</p>
+        <div class="option">
+            <button type="button" class="option-btn" onclick="selectOption(11, 'Ctrl + Shift + >', this)">Ctrl + Shift + ></button> 
+        </div>
+        <div class="option">
+            <button type="button" class="option-btn" onclick="selectOption(11, 'Ctrl + J', this)">Ctrl + J</button>
+        </div>
+        <div class="option">
+            <button type="button" class="option-btn" onclick="selectOption(11, 'Ctrl + H', this)">Ctrl + H</button>
+        </div>
+        <div class="option">
+            <button type="button" class="option-btn" onclick="selectOption(11, 'Ctrl + F', this)">Ctrl + F</button>
+        </div>
+        <div class="option">
+            <button type="button" class="option-btn" onclick="selectOption(11, 'Ctrl + X', this)">Ctrl + X</button>
+        </div>
+        <button type="button" class="btn" onclick="nextQuestion(11, 12)">Next</button>
+        <button type="button" class="btn" onclick="prevQuestion(11, 10)">Previous</button>
+    </div>
+    <div class="question" id="q12">
+        <p>12. Format Painter is used for __________ </p>
+        <div class="option">
+            <button type="button" class="option-btn" onclick="selectOption(12, 'Binding Space', this)">Binding Space</button> 
+        </div>
+        <div class="option">
+            <button type="button" class="option-btn" onclick="selectOption(12, 'Copy & Paste Formatting', this)">Copy & Paste Formatting</button>
+        </div>
+        <div class="option">
+            <button type="button" class="option-btn" onclick="selectOption(12, 'Shade', this)">Shade</button>
+        </div>
+        <div class="option">
+            <button type="button" class="option-btn" onclick="selectOption(12, 'Painting', this)">Painting</button>
+        </div>
+        <button type="button" class="btn" onclick="nextQuestion(12, 13)">Next</button>
+        <button type="button" class="btn" onclick="prevQuestion(12, 11)">Previous</button>
+    </div>
+    <div class="question" id="q13">
+        <p>13. What does File, Home, Insert, Design etc are called __________ ?</p>
+        <div class="option">
+            <button type="button" class="option-btn" onclick="selectOption(13, 'QAT', this)">QAT</button> 
+        </div>
+        <div class="option">
+            <button type="button" class="option-btn" onclick="selectOption(13, 'Tabs', this)">Tabs</button>
+        </div>
+        <div class="option">
+            <button type="button" class="option-btn" onclick="selectOption(13, 'Status Bar', this)">Status Bar</button>
+        </div>
+        <div class="option">
+            <button type="button" class="option-btn" onclick="selectOption(13, 'Ribbon Box', this)">Ribbon Box</button>
+        </div>
+        <button type="button" class="btn" onclick="nextQuestion(13, 14)">Next</button>
+        <button type="button" class="btn" onclick="prevQuestion(13, 12)">Previous</button>
+    </div>
+    <div class="question" id="q14">
+        <p>14. Which option gives different word with similar meaning __________ ?</p>
+        <div class="option">
+            <button type="button" class="option-btn" onclick="selectOption(14, 'Spelling & Grammer', this)">Spelling & Grammer</button> 
+        </div>
+        <div class="option">
+            <button type="button" class="option-btn" onclick="selectOption(14, 'Thesaurus', this)">Thesaurus</button>
+        </div>
+        <div class="option">
+            <button type="button" class="option-btn" onclick="selectOption(14, 'Word Count', this)">Word Count</button>
+        </div>
+        <div class="option">
+            <button type="button" class="option-btn" onclick="selectOption(14, 'Comment', this)">Comment</button>
+        </div>
+        <button type="button" class="btn" onclick="nextQuestion(14, 15)">Next</button>
+        <button type="button" class="btn" onclick="prevQuestion(14, 13)">Previous</button>
+    </div>
+    <div class="question" id="q15">
+        <p>15. How many types of Change case are there __________ ?</p>
+        <div class="option">
+            <button type="button" class="option-btn" onclick="selectOption(15, '5', this)">5</button> 
+        </div>
+        <div class="option">
+            <button type="button" class="option-btn" onclick="selectOption(15, '4', this)">4</button>
+        </div>
+        <div class="option">
+            <button type="button" class="option-btn" onclick="selectOption(15, '3', this)">3</button>
+        </div>
+        <div class="option">
+            <button type="button" class="option-btn" onclick="selectOption(15, 'None', this)">None</button>
+        </div>
+        <button type="button" class="btn" onclick="nextQuestion(15, 16)">Next</button>
+        <button type="button" class="btn" onclick="prevQuestion(15, 14)">Previous</button>
+    </div>
+    <div class="question" id="q16">
+        <p>16. Where is Header located, at the __________ of the page.</p>
+        <input type="text" id="answer16" onkeypress="checkEnter(event, 16)" placeholder="Press Enter to Continue">
+        <br>
+        <!-- <button type="button" class="btn" onclick="nextQuestion(16, 17)">Next</button> -->
+        <button type="button" class="btn" onclick="prevQuestion(16, 15)">Previous</button>
+    </div>
+    <div class="question" id="q17">
+        <p>17. Where is Footer located, at the __________ of the page.</p>
+        <input type="text" id="answer17" onkeypress="checkEnter(event, 17)" placeholder="Press Enter to Continue">
+        <br>
+        <!-- <button type="button" class="btn" onclick="nextQuestion(17, 18)">Next</button> -->
+        <button type="button" class="btn" onclick="prevQuestion(17, 16)">Previous</button>
+    </div>
+    <div class="question" id="q18">
+        <p>18. How to open a new blank document __________ ?</p>
+        <div class="option">
+            <button type="button" class="option-btn" onclick="selectOption(18, 'Ctrl + N', this)">Ctrl + N</button> 
+        </div>
+        <div class="option">
+            <button type="button" class="option-btn" onclick="selectOption(18, 'File => New => Blank Document', this)">File => New => Blank Document</button>
+        </div>
+        <div class="option">
+            <button type="button" class="option-btn" onclick="selectOption(18, 'None', this)">None</button>
+        </div>
+        <div class="option">
+            <button type="button" class="option-btn" onclick="selectOption(18, 'Both', this)">Both</button>
+        </div>
+        <button type="button" class="btn" onclick="nextQuestion(18, 19)">Next</button>
+        <button type="button" class="btn" onclick="prevQuestion(18, 17)">Previous</button>
+    </div>
+    <div class="question" id="q19">
+        <p>19. What does Cut option do __________ ?</p>
+        <div class="option">
+            <button type="button" class="option-btn" onclick="selectOption(19, 'Cut Selection', this)">Cut Selection</button> 
+        </div>
+        <div class="option">
+            <button type="button" class="option-btn" onclick="selectOption(19, 'Remove Selection and put it on Clipboard', this)">Remove Selection and put it on Clipboard</button>
+        </div>
+        <div class="option">
+            <button type="button" class="option-btn" onclick="selectOption(19, 'Remove Selection', this)">Remove Selection</button>
+        </div>
+        <button type="button" class="btn" onclick="nextQuestion(19, 20)">Next</button>
+        <button type="button" class="btn" onclick="prevQuestion(19, 18)">Previous</button>
+    </div>
+    <div class="question" id="q20">
+        <p>20. Shift F7 is a short key for __________</p>
+        <input type="text" id="answer20" onkeypress="checkEnter(event, 20)" placeholder="Press Enter to Continue">
+        <br>
+        <!-- <button type="button" class="btn" onclick="nextQuestion(20, 21)">Next</button> -->
+        <button type="button" class="btn" onclick="prevQuestion(20, 19)">Previous</button>
+    </div>
+
+    <div class="section-title" id="excelTitle" style="display: none;">MS EXCEL</div>    
+    <div class="question" id="q21" style="display:none;">
+        <p>1. Excel is __________ type of software?</p>
+        <div class="option">
+            <button type="button" class="option-btn excel-option-btn" onclick="selectOption(21, 'Documented', this)">Documented</button>
+        </div>
+        <div class="option">
+            <button type="button" class="option-btn excel-option-btn" onclick="selectOption(21, 'Spreadsheet', this)">Spreadsheet</button>
+        </div>
+        <div class="option">
+            <button type="button" class="option-btn excel-option-btn" onclick="selectOption(21, 'Vector', this)">Vector</button>
+        </div>
+        <div class="option">
+            <button type="button" class="option-btn excel-option-btn" onclick="selectOption(21, 'Raster', this)">Raster</button>
+        </div>
+        <button type="button" class="btn" onclick="nextQuestion(21, 22)">Next</button>
+        <button type="button" class="btn" onclick="prevQuestion(21, 20)">Previous</button>
+    </div>
+    <div class="question" id="q22">
+        <p>2. Columns are Counted in __________</p>
+        <input type="text" id="answer22" onkeypress="checkEnter(event, 22)" placeholder="Press Enter to Continue">
+        <br>
+        <!-- <button type="button" class="btn" onclick="nextQuestion(22, 23)">Next</button> -->
+        <button type="button" class="btn" onclick="prevQuestion(22, 21)">Previous</button>
+    </div>
+    <div class="question" id="q23">
+        <p>3. Rows are Counted in __________ </p>
+        <input type="text" id="answer23" onkeypress="checkEnter(event, 23)" placeholder="Press Enter to Continue">
+        <br>
+        <!-- <button type="button" class="btn" onclick="nextQuestion(23, 24)">Next</button> -->
+        <button type="button" class="btn" onclick="prevQuestion(23, 22)">Previous</button>
+    </div>
+    <div class="question" id="q24">
+        <p>4. Total Number of rows are __________ </p>
+        <div class="option">
+            <button type="button" class="option-btn excel-option-btn" onclick="selectOption(24, '123456', this)">123456</button>
+        </div>
+        <div class="option">
+            <button type="button" class="option-btn excel-option-btn" onclick="selectOption(24, '1048576', this)">1048576</button>
+        </div>
+        <div class="option">
+            <button type="button" class="option-btn excel-option-btn" onclick="selectOption(24, '43534', this)">43534</button>
+        </div>
+        <div class="option">
+            <button type="button" class="option-btn excel-option-btn" onclick="selectOption(24, '1048574', this)">1048574</button>
+        </div>
+        <button type="button" class="btn" onclick="nextQuestion(24, 25)">Next</button>
+        <button type="button" class="btn" onclick="prevQuestion(24, 23)">Previous</button>
+    </div>
+    <div class="question" id="q25">
+        <p>5. How many Sheets does a single workbook have by Default __________ ? </p>
+        <div class="option">
+            <button type="button" class="option-btn excel-option-btn" onclick="selectOption(25, '2', this)">2</button>
+        </div>
+        <div class="option">
+            <button type="button" class="option-btn excel-option-btn" onclick="selectOption(25, '255', this)">255</button>
+        </div>
+        <div class="option">
+            <button type="button" class="option-btn excel-option-btn" onclick="selectOption(25, '1', this)">1</button>
+        </div>
+        <div class="option">
+            <button type="button" class="option-btn excel-option-btn" onclick="selectOption(25, '10', this)">10</button>
+        </div>
+        <button type="button" class="btn" onclick="nextQuestion(25, 26)">Next</button>
+        <button type="button" class="btn" onclick="prevQuestion(25, 24)">Previous</button>
+    </div>
+    <div class="question" id="q26">
+        <p>6. What is the shortcut key for inserting a table __________ ? </p>
+        <input type="text" id="answer26" onkeypress="checkEnter(event, 26)" placeholder="Press Enter to Continue">
+        <br>
+        <!-- <button type="button" class="btn" onclick="nextQuestion(26, 27)">Next</button> -->
+        <button type="button" class="btn" onclick="prevQuestion(26, 25)">Previous</button>
+    </div>
+    <div class="question" id="q27">
+        <p>7. If the value in cell A1 is greater than 10, display "Yes"; otherwise, display "No".</p>
+        <input type="text" id="answer27" onkeypress="checkEnter(event, 27)" placeholder="Press Enter to Continue">
+        <br>
+        <!-- <button type="button" class="btn" onclick="nextQuestion(27, 28)">Next</button> -->
+        <button type="button" class="btn" onclick="prevQuestion(27, 26)">Previous</button>
+    </div>
+    <div class="question" id="q28">
+        <p>8. A1 is 25, and A5 is 25, You need to add the values of cells A1 and A5 using SUM formula.</p>
+        <input type="text" id="answer28" onkeypress="checkEnter(event, 28)" placeholder="Press Enter to Continue">
+        <br>
+        <!-- <button type="button" class="btn" onclick="nextQuestion(28, 29)">Next</button> -->
+        <button type="button" class="btn" onclick="prevQuestion(28, 27)">Previous</button>
+    </div>
+    <div class="question" id="q29">
+        <p>9. Count how many cells in the range A1 to A10 contain the number 5 using COUNTIF formula.</p>
+        <input type="text" id="answer29" onkeypress="checkEnter(event, 29)" placeholder="Press Enter to Continue">
+        <br>
+        <!-- <button type="button" class="btn" onclick="nextQuestion(29, 30)">Next</button> -->
+        <button type="button" class="btn" onclick="prevQuestion(29, 28)">Previous</button>
+    </div>
+    <div class="question" id="q30">
+        <p>10. What is the syntax of SUMIF __________ ? </p>
+        <div class="option">
+            <button type="button" class="option-btn excel-option-btn" onclick="selectOption(30, '=SUMIF(range,criteria,[sum_range])', this)">=SUMIF(range,criteria,[sum_range])</button>
+        </div>
+        <div class="option">
+            <button type="button" class="option-btn excel-option-btn" onclick="selectOption(30, '=SUMIF(range criteria [sum_range])', this)">=SUMIF(range criteria [sum_range])</button>
+        </div>
+        <div class="option">
+            <button type="button" class="option-btn excel-option-btn" onclick="selectOption(30, '=SUMIF(range; criteria; [sum_range])', this)">=SUMIF(range; criteria; [sum_range])</button>
+        </div>
+        <div class="option">
+            <button type="button" class="option-btn excel-option-btn" onclick="selectOption(30, '=SUMIF(range, [sum_range], criteria)', this)">=SUMIF(range, [sum_range], criteria)</button>
+        </div>
+        <button type="button" class="btn" onclick="nextQuestion(30, 31)">Next</button>
+        <button type="button" class="btn" onclick="prevQuestion(30, 29)">Previous</button>
+    </div>
+    <div class="question" id="q31">
+        <p>11. If the selection is From A1 to G1 which is the correct statement __________ ?</p>
+        <div class="option">
+            <button type="button" class="option-btn excel-option-btn" onclick="selectOption(31, 'A1:G1', this)">A1:G1</button>
+        </div>
+        <div class="option">
+            <button type="button" class="option-btn excel-option-btn" onclick="selectOption(31, 'A1,G1', this)">A1,G1</button>
+        </div>
+        <div class="option">
+            <button type="button" class="option-btn excel-option-btn" onclick="selectOption(31, 'A1;G1', this)">A1;G1</button>
+        </div>
+        <div class="option">
+            <button type="button" class="option-btn excel-option-btn" onclick="selectOption(31, 'None', this)">None</button>
+        </div>
+        <button type="button" class="btn" onclick="nextQuestion(31, 32)">Next</button>
+        <button type="button" class="btn" onclick="prevQuestion(31, 30)">Previous</button>
+    </div>
+    <div class="question" id="q32">
+        <p>12. A1 is 765, <strong> IF(A1>=150,“OK”, “NOT OKAY”) </strong> what is the correct answer __________ ?</p>
+        <div class="option">
+            <button type="button" class="option-btn excel-option-btn" onclick="selectOption(32, 'OK', this)">OK</button>
+        </div>
+        <div class="option">
+            <button type="button" class="option-btn excel-option-btn" onclick="selectOption(32, 'NOT OKAY', this)">NOT OKAY</button>
+        </div>
+        <div class="option">
+            <button type="button" class="option-btn excel-option-btn" onclick="selectOption(32, 'Syntax Error', this)">Syntax Error</button>
+        </div>
+        <div class="option">
+            <button type="button" class="option-btn excel-option-btn" onclick="selectOption(32, '#Value', this)">#Value</button>
+        </div>
+        <button type="button" class="btn" onclick="nextQuestion(32, 33)">Next</button>
+        <button type="button" class="btn" onclick="prevQuestion(32, 31)">Previous</button>
+    </div>
+    <div class="question" id="q33">
+        <p>13. Which options tells which data a cell is containing __________ ?</p>
+        <div class="option">
+            <button type="button" class="option-btn excel-option-btn" onclick="selectOption(33, 'Data', this)">Data</button>
+        </div>
+        <div class="option">
+            <button type="button" class="option-btn excel-option-btn" onclick="selectOption(33, 'Formula Bar', this)">Formula Bar</button>
+        </div>
+        <div class="option">
+            <button type="button" class="option-btn excel-option-btn" onclick="selectOption(33, 'Name Box', this)">Name Box</button>
+        </div>
+        <div class="option">
+            <button type="button" class="option-btn excel-option-btn" onclick="selectOption(33, 'Field List', this)">Field List</button>
+        </div>
+        <button type="button" class="btn" onclick="nextQuestion(33, 34)">Next</button>
+        <button type="button" class="btn" onclick="prevQuestion(33, 32)">Previous</button>
+    </div>
+    <div class="question" id="q34">
+        <p>14. You can edit existing Excel data in a cell by pressing __________ ?</p>
+        <div class="option">
+            <button type="button" class="option-btn excel-option-btn" onclick="selectOption(34, 'F1', this)">F1</button>
+        </div>
+        <div class="option">
+            <button type="button" class="option-btn excel-option-btn" onclick="selectOption(34, 'F2', this)">F2</button>
+        </div>
+        <div class="option">
+            <button type="button" class="option-btn excel-option-btn" onclick="selectOption(34, 'F3', this)">F3</button>
+        </div>
+        <div class="option">
+            <button type="button" class="option-btn excel-option-btn" onclick="selectOption(34, 'F4', this)">F4</button>
+        </div>
+        <button type="button" class="btn" onclick="nextQuestion(34, 35)">Next</button>
+        <button type="button" class="btn" onclick="prevQuestion(34, 33)">Previous</button>
+    </div>
+    <div class="question" id="q35">
+        <p>15. To insert a column between columns D and E you would __________ </p>
+        <div class="option">
+            <button type="button" class="option-btn excel-option-btn" onclick="selectOption(35, 'Select Column E', this)">Select Column E</button>
+        </div>
+        <div class="option">
+            <button type="button" class="option-btn excel-option-btn" onclick="selectOption(35, 'Select Column D', this)">Select Column D</button>
+        </div>
+        <div class="option">
+            <button type="button" class="option-btn excel-option-btn" onclick="selectOption(35, 'Select Column D,E and F', this)">Select Column D,E and F</button>
+        </div>
+        <div class="option">
+            <button type="button" class="option-btn excel-option-btn" onclick="selectOption(35, 'Both A and B', this)">Both A and B</button>
+        </div>
+        <button type="button" class="btn" onclick="nextQuestion(35, 36)">Next</button>
+        <button type="button" class="btn" onclick="prevQuestion(35, 34)">Previous</button>
+    </div>
+    <div class="question" id="q36">
+        <p>16. Which Formula Counts the Filled Cells __________ ? </p>
+        <div class="option">
+            <button type="button" class="option-btn excel-option-btn" onclick="selectOption(36, 'COUNT', this)">COUNT</button>
+        </div>
+        <div class="option">
+            <button type="button" class="option-btn excel-option-btn" onclick="selectOption(36, 'COUNTIF', this)">COUNTIF</button>
+        </div>
+        <div class="option">
+            <button type="button" class="option-btn excel-option-btn" onclick="selectOption(36, 'COUNTA', this)">COUNTA</button>
+        </div>
+        <div class="option">
+            <button type="button" class="option-btn excel-option-btn" onclick="selectOption(36, 'COUNTBLANK', this)">COUNTBLANK</button>
+        </div>
+        <button type="button" class="btn" onclick="nextQuestion(36, 37)">Next</button>
+        <button type="button" class="btn" onclick="prevQuestion(36, 35)">Previous</button>
+    </div>
+    <div class="question" id="q37">
+        <p>17. Which Formula Counts how many times a specific item or number is Occurred __________ ? </p>
+        <div class="option">
+            <button type="button" class="option-btn excel-option-btn" onclick="selectOption(37, 'COUNT', this)">COUNT</button>
+        </div>
+        <div class="option">
+            <button type="button" class="option-btn excel-option-btn" onclick="selectOption(37, 'COUNTIF', this)">COUNTIF</button>
+        </div>
+        <div class="option">
+            <button type="button" class="option-btn excel-option-btn" onclick="selectOption(37, 'COUNTA', this)">COUNTA</button>
+        </div>
+        <div class="option">
+            <button type="button" class="option-btn excel-option-btn" onclick="selectOption(37, 'COUNTBLANK', this)">COUNTBLANK</button>
+        </div>
+        <button type="button" class="btn" onclick="nextQuestion(37, 38)">Next</button>
+        <button type="button" class="btn" onclick="prevQuestion(37, 36)">Previous</button>
+    </div>
+    <div class="question" id="q38">
+        <p>18. Total Number Of Columns are __________ ? </p>
+        <div class="option">
+            <button type="button" class="option-btn excel-option-btn" onclick="selectOption(38, '16384', this)">16384</button>
+        </div>
+        <div class="option">
+            <button type="button" class="option-btn excel-option-btn" onclick="selectOption(38, '16348', this)">16348</button>
+        </div>
+        <div class="option">
+            <button type="button" class="option-btn excel-option-btn" onclick="selectOption(38, '16345', this)">16345</button>
+        </div>
+        <div class="option">
+            <button type="button" class="option-btn excel-option-btn" onclick="selectOption(38, '16456', this)">16456</button>
+        </div>
+        <button type="button" class="btn" onclick="nextQuestion(38, 39)">Next</button>
+        <button type="button" class="btn" onclick="prevQuestion(38, 37)">Previous</button>
+    </div>
+    <div class="question" id="q39">
+        <p>19. What is the shortcut key for Auto Fit Column Width __________ ?</p>
+        <input type="text" id="answer39" onkeypress="checkEnter(event, 39)" placeholder="Press Enter to Continue">
+        <br>
+        <!-- <button type="button" class="btn" onclick="nextQuestion(39, 40)">Next</button> -->
+        <button type="button" class="btn" onclick="prevQuestion(39, 38)">Previous</button>
+    </div>
+    <div class="question" id="q40">
+        <p>20. What is the syntax for COUNT __________ ?</p>
+        <div class="option">
+            <button type="button" class="option-btn excel-option-btn" onclick="selectOption(40, '=COUNT(value1,value2,...)', this)">=COUNT(value1,value2,...)</button>
+        </div>
+        <div class="option">
+            <button type="button" class="option-btn excel-option-btn" onclick="selectOption(40, '=COUNT(num1,num2...)', this)">=COUNT(num1,num2...)</button>
+        </div>
+        <div class="option">
+            <button type="button" class="option-btn excel-option-btn" onclick="selectOption(40, '=COUNT(Range,Criteria)', this)">=COUNT(Range,Criteria)</button>
+        </div>
+        <button type="button" class="btn" onclick="nextQuestion(40, 41)">Next</button>
+        <button type="button" class="btn" onclick="prevQuestion(40, 39)">Previous</button>
+    </div>
+    
+    <div class="section-title" id="powerpointTitle" style="display: none;">MS POWERPOINT</div>    
+    <div class="question" id="q41">
+        <p>1. What is the default file extension for a PowerPoint presentation?</p>
+        <div class="option">
+            <button type="button" class="option-btn ppt-option-btn" onclick="selectOption(41, '.docx', this)">.docx</button>
+        </div>
+        <div class="option">
+            <button type="button" class="option-btn ppt-option-btn" onclick="selectOption(41, '.xlsx', this)">.xlsx</button>
+        </div>
+        <div class="option">
+            <button type="button" class="option-btn ppt-option-btn" onclick="selectOption(41, '.pptx', this)">.pptx</button>
+        </div>
+        <div class="option">
+            <button type="button" class="option-btn ppt-option-btn" onclick="selectOption(41, '.pdf', this)">.pdf</button>
+        </div>
+        <button type="button" class="btn" onclick="nextQuestion(41, 42)">Next</button>
+        <button type="button" class="btn" onclick="prevQuestion(41, 40)">Previous</button>
+    </div>
+    <div class="question" id="q42">
+        <p>2. Which tab contains the option to create a new slide?</p>
+        <div class="option">
+            <button type="button" class="option-btn ppt-option-btn" onclick="selectOption(42, 'Home', this)">Home</button>
+        </div>
+        <div class="option">
+            <button type="button" class="option-btn ppt-option-btn" onclick="selectOption(42, 'Insert', this)">Insert</button>
+        </div>
+        <div class="option">
+            <button type="button" class="option-btn ppt-option-btn" onclick="selectOption(42, 'Design', this)">Design</button>
+        </div>
+        <div class="option">
+            <button type="button" class="option-btn ppt-option-btn" onclick="selectOption(42, 'Slide Show', this)">Slide Show</button>
+        </div>
+        <button type="button" class="btn" onclick="nextQuestion(42, 43)">Next</button>
+        <button type="button" class="btn" onclick="prevQuestion(42, 41)">Previous</button>
+    </div>
+    <div class="question" id="q43">
+        <p>3. What is the shortcut key to start a slideshow from the beginning?</p>
+        <div class="option">
+            <button type="button" class="option-btn ppt-option-btn" onclick="selectOption(43, 'F2', this)">F2</button>
+        </div>
+        <div class="option">
+            <button type="button" class="option-btn ppt-option-btn" onclick="selectOption(43, 'F5', this)">F5</button>
+        </div>
+        <div class="option">
+            <button type="button" class="option-btn ppt-option-btn" onclick="selectOption(43, 'Ctrl + S', this)">Ctrl + S</button>
+        </div>
+        <div class="option">
+            <button type="button" class="option-btn ppt-option-btn" onclick="selectOption(43, 'Shift + F5', this)">Shift + F5</button>
+        </div>
+        <button type="button" class="btn" onclick="nextQuestion(43, 44)">Next</button>
+        <button type="button" class="btn" onclick="prevQuestion(43, 42)">Previous</button>
+    </div>
+    <div class="question" id="q44">
+        <p>4. How can you insert a new slide into a presentation?</p>
+        <div class="option">
+            <button type="button" class="option-btn ppt-option-btn" onclick="selectOption(44, 'Ctrl + N', this)">Ctrl + N</button>
+        </div>
+        <div class="option">
+            <button type="button" class="option-btn ppt-option-btn" onclick="selectOption(44, 'Click &quot;New Slide&quot; in the Home tab', this)">Click "New Slide" in the Home tab</button>        
+        </div>
+        <div class="option">
+            <button type="button" class="option-btn ppt-option-btn" onclick="selectOption(44, 'Ctrl + M', this)">Ctrl + M</button>
+        </div>
+        <div class="option">
+            <button type="button" class="option-btn ppt-option-btn" onclick="selectOption(44, 'Shift + F5', this)">All Of The Above</button>
+        </div>
+        <button type="button" class="btn" onclick="nextQuestion(44, 45)">Next</button>
+        <button type="button" class="btn" onclick="prevQuestion(44, 43)">Previous</button>
+    </div>
+    <div class="question" id="q45">
+        <p>5. What is the shortcut key to start a slideshow from the current slide?</p>
+        <div class="option">
+            <button type="button" class="option-btn ppt-option-btn" onclick="selectOption(45, 'F2', this)">F2</button>
+        </div>
+        <div class="option">
+            <button type="button" class="option-btn ppt-option-btn" onclick="selectOption(45, 'F5', this)">F5</button>
+        </div>
+        <div class="option">
+            <button type="button" class="option-btn ppt-option-btn" onclick="selectOption(45, 'Ctrl + S', this)">Ctrl + S</button>
+        </div>
+        <div class="option">
+            <button type="button" class="option-btn ppt-option-btn" onclick="selectOption(45, 'Shift + F5', this)">Shift + F5</button>
+        </div>
+        <button type="button" class="btn" onclick="nextQuestion(45, 46)">Next</button>
+        <button type="button" class="btn" onclick="prevQuestion(45, 44)">Previous</button>
+    </div>
+    <div class="question" id="q46">
+        <p>6. Which tab allows you to insert tables, images, and shapes?</p>
+        <div class="option">
+            <button type="button" class="option-btn ppt-option-btn" onclick="selectOption(46, 'Home', this)">Home</button>
+        </div>
+        <div class="option">
+            <button type="button" class="option-btn ppt-option-btn" onclick="selectOption(46, 'Insert', this)">Insert</button>
+        </div>
+        <div class="option">
+            <button type="button" class="option-btn ppt-option-btn" onclick="selectOption(46, 'Design', this)">Design</button>
+        </div>
+        <div class="option">
+            <button type="button" class="option-btn ppt-option-btn" onclick="selectOption(46, 'Animations', this)">Animations</button>
+        </div>
+        <button type="button" class="btn" onclick="nextQuestion(46, 47)">Next</button>
+        <button type="button" class="btn" onclick="prevQuestion(46, 45)">Previous</button>
+    </div>
+    <div class="question" id="q47">
+        <p>7. Which shortcut key is used to duplicate a slide?</p>
+        <div class="option">
+            <button type="button" class="option-btn ppt-option-btn" onclick="selectOption(47, 'Ctrl + C', this)">Ctrl + C</button>
+        </div>
+        <div class="option">
+            <button type="button" class="option-btn ppt-option-btn" onclick="selectOption(47, 'Ctrl + D', this)">Ctrl + D</button>
+        </div>
+        <div class="option">
+            <button type="button" class="option-btn ppt-option-btn" onclick="selectOption(47, 'Ctrl + X', this)">Ctrl + X</button>
+        </div>
+        <div class="option">
+            <button type="button" class="option-btn ppt-option-btn" onclick="selectOption(47, 'Ctrl + P', this)">Ctrl + P</button>
+        </div>
+        <button type="button" class="btn" onclick="nextQuestion(47, 48)">Next</button>
+        <button type="button" class="btn" onclick="prevQuestion(47, 46)">Previous</button>
+    </div>
+    <div class="question" id="q48">
+        <p>8. Which tab in PowerPoint allows you to change the background, colors of a presentation?</p>
+        <div class="option">
+            <button type="button" class="option-btn ppt-option-btn" onclick="selectOption(48, 'Home', this)">Home</button>
+        </div>
+        <div class="option">
+            <button type="button" class="option-btn ppt-option-btn" onclick="selectOption(48, 'Insert', this)">Insert</button>
+        </div>
+        <div class="option">
+            <button type="button" class="option-btn ppt-option-btn" onclick="selectOption(48, 'Design', this)">Design</button>
+        </div>
+        <div class="option">
+            <button type="button" class="option-btn ppt-option-btn" onclick="selectOption(48, 'View', this)">View</button>
+        </div>
+        <button type="button" class="btn" onclick="nextQuestion(48, 49)">Next</button>
+        <button type="button" class="btn" onclick="prevQuestion(48, 47)">Previous</button>
+    </div>
+    <div class="question" id="q49">
+        <p>9. How do you close PowerPoint slide show?</p>
+        <div class="option">
+            <button type="button" class="option-btn ppt-option-btn" onclick="selectOption(49, 'F4', this)">F4</button>
+        </div>
+        <div class="option">
+            <button type="button" class="option-btn ppt-option-btn" onclick="selectOption(49, 'Alt + F4', this)">Alt + F4</button>
+        </div>
+        <div class="option">
+            <button type="button" class="option-btn ppt-option-btn" onclick="selectOption(49, 'Esc', this)">Esc</button>
+        </div>
+        <div class="option">
+            <button type="button" class="option-btn ppt-option-btn" onclick="selectOption(49, 'Enter', this)">Enter</button>
+        </div>
+        <button type="button" class="btn" onclick="nextQuestion(49, 50)">Next</button>
+        <button type="button" class="btn" onclick="prevQuestion(49, 48)">Previous</button>
+    </div>
+    <div class="question" id="q50">
+        <p>10. What is the main purpose of PowerPoint?</p>
+        <div class="option">
+            <button type="button" class="option-btn ppt-option-btn" onclick="selectOption(50, 'Writing documents', this)">Writing documents</button>
+        </div>
+        <div class="option">
+            <button type="button" class="option-btn ppt-option-btn" onclick="selectOption(50, 'Creating spreadsheets', this)">Creating spreadsheets</button>
+        </div>
+        <div class="option">
+            <button type="button" class="option-btn ppt-option-btn" onclick="selectOption(50, 'Designing presentations', this)">Designing presentations</button>
+        </div>
+        <div class="option">
+            <button type="button" class="option-btn ppt-option-btn" onclick="selectOption(50, 'Editing videos', this)">Editing videos</button>
+        </div>
+        <button type="button" class="btn" onclick="prevQuestion(50, 49)">Previous</button>
+        <button type="button" class="btn" onclick="showConfirmBox()">Submit</button>
+    </div>        
+
+</form>
+
+<div class="confirm-box" id="confirmBox">
+    <p>Are you sure you want to submit the test?</p>
+    <button class="confirm-yes" onclick="submitTest()">Yes</button>
+    <button class="confirm-no" onclick="hideConfirmBox()">No</button>
+</div>
+
+<div class="result-card" id="resultCard"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/dom-to-image@2.6.0/dist/dom-to-image.min.js"></script>
+<script>
+    let startTime;
+    let timerInterval;
+    let correctAnswers = 0;
+    let selectedAnswers = {};
+
+    function startTest() {
+        let studentName = document.getElementById("studentName").value.trim();
+        let testDate = document.getElementById("testDate").value.trim();
+
+        if (studentName === "" || testDate === "") {
+            document.getElementById("error-message").style.display = "block";
+            document.getElementById("error-text").innerHTML = "Please fill in your name and date before starting the test.";
+        } else {
+            document.getElementById("error-message").style.display = "none";
+            startTime = new Date().getTime();
+            document.getElementById("infoSection").style.display = "none";
+            document.getElementById("testForm").style.display = "block";
+            document.getElementById("timer").style.display = "block";
+            startTimer(90 * 60);
+        }
+    }
+
+    function startTimer(duration) {
+        let timerDisplay = document.getElementById("timer");
+        let time = duration;
+        timerInterval = setInterval(function () {
+            let hours = Math.floor(time / 3600);
+            let minutes = Math.floor((time % 3600) / 60);
+            let seconds = time % 60;
+            timerDisplay.textContent = `Time Left: ${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            if (time > 0) {
+                time--;
+            } else {
+                clearInterval(timerInterval);
+                timerDisplay.textContent = "Time's Up!";
+                setTimeout(function () {
+                    submitTest();
+                }, 2000);
+            }
+        }, 1000);
+    }
+
+    function selectOption(questionNumber, answer, button) {
+        const options = document.querySelectorAll(`#q${questionNumber} .option-btn`);
+        options.forEach(option => {
+            option.classList.remove('selected');
+        });
+        button.classList.add('selected');
+        selectedAnswers[questionNumber] = answer;
+    }
+
+    function nextQuestion(current, next) {
+        document.getElementById(`q${current}`).style.display = "none";
+
+        if (current === 20) {
+            document.querySelector('.section-title').style.display = "none";
+            document.getElementById("excelTitle").style.display = "block";
+        }
+        if (current === 40) {
+            document.getElementById("excelTitle").style.display = "none";
+            document.getElementById("powerpointTitle").style.display = "block";
+        }
+        document.getElementById(`q${next}`).style.display = "block";
+    }
+    
+    function prevQuestion(current, prev) {
+        document.getElementById(`q${current}`).style.display = "none";
+
+        if (current === 21) {
+            document.getElementById("excelTitle").style.display = "none";
+            document.querySelector('.section-title').style.display = "block";
+        }
+        if (current === 41) {
+            document.getElementById("powerpointTitle").style.display = "none";
+            document.getElementById("excelTitle").style.display = "block";
+        }
+        document.getElementById(`q${prev}`).style.display = "block";
+    }
+
+    function checkEnter(event, questionNumber) {
+        if (event.key === 'Enter') {
+            event.preventDefault();
+            const answer = document.getElementById(`answer${questionNumber}`).value.trim();
+            selectedAnswers[questionNumber] = answer;
+            if (questionNumber < 20) {
+                nextQuestion(questionNumber, questionNumber + 1);
+            } else if (questionNumber < 40) {
+                nextQuestion(questionNumber, questionNumber + 1);
+            } else {
+                nextQuestion(questionNumber, questionNumber + 1);
+            }
+        }
+    }
+
+    function showConfirmBox() {
+        document.getElementById("confirmBox").style.display = "block";
+    }
+
+    function hideConfirmBox() {
+        document.getElementById("confirmBox").style.display = "none";
+    }
+
+    const questionTexts = {
+        1: "Which organization developed Ms Word __________ ?",
+        2: "F7 is a short key for __________",
+        3: "Ms Word is mainly used for __________ type of work?",
+        4: "How many alignment options are available in MS Word?",
+        5: "Which option defines small spacing between texts __________ ?",
+        6: "Which option defines the Binding space __________ ?",
+        7: "What is the shortcut key for Increase Font Size __________ ?",
+        8: "What is the shortcut key for Justify __________ ?",
+        9: "What is the shortcut key for Replace __________ ?",
+        10: "What is the shortcut key for Find __________ ?",
+        11: "What is the shortcut key for Cut __________ ?",
+        12: "Format Painter is used for __________",
+        13: "What does File, Home, Insert, Design etc are called __________ ?",
+        14: " Which option gives different word with similar meaning __________ ?",
+        15: "How many types of Change case are there __________ ?",
+        16: "Where is Header located, at the __________ of the page.",
+        17: "Where is Footer located, at the __________ of the page.",
+        18: "How to open a new blank document __________ ?",
+        19: "What does option Cut do __________ ?",
+        20: "Shift F7 is a short key for __________",
+        21: "Excel is __________ type of software?",
+        22: "Columns are Counted in __________",
+        23: "Rows are Counted in __________",
+        24: "Total Number of rows are __________ ",
+        25: "How many Sheets does a single workbook have by Default __________ ?",
+        26: "What is the shortcut key for inserting a table __________ ? ",
+        27: "If the value in cell A1 is greater than 10, display \"Yes\"; otherwise, display \"No\".",
+        28: "A1 is 25, and A5 is 25, You need to add the values of cells A1 and A5 using SUM formula.",
+        29: "Count how many cells in the range A1 to A10 contain the number 5 using COUNTIF formula.",
+        30: " What is the syntax of SUMIF __________ ?",
+        31: "If the selection is From A1 to G1 which is the correct statement __________ ?",
+        32: "A1 is 765, IF(A1>=150,“OK”, “NOT OKAY”) </strong> what is the correct answer __________ ?",
+        33: "Which options tells which data a cell is containing __________ ?",
+        34: "You can edit existing Excel data in a cell by pressing __________ ?",
+        35: "To insert a column between columns D and E you would __________ ",
+        36: "Which Formula Counts the Filled Cells __________ ?",
+        37: "Which Formula Counts how many times a specific item or number is Occurred __________ ?",
+        38: "Total Number Of Columns are __________ ?",
+        39: "What is the shortcut key for Auto Fit Column Width __________ ?",
+        40: "What is the syntax for COUNT __________ ?",
+        41: "What is the default file extension for a PowerPoint presentation?",
+        42: "Which tab contains the option to create a new slide?",
+        43: "What is the shortcut key to start a slideshow from the beginning?",
+        44: "How can you insert a new slide into a presentation?",
+        45: "What is the shortcut key to start a slideshow from the current slide?",
+        46: "Which tab allows you to insert tables, images, and shapes?",
+        47: "Which shortcut key is used to duplicate a slide?",
+        48: "Which tab in PowerPoint allows you to change the background, colors of a presentation?",
+        49: "How do you close PowerPoint slide show?",
+        50: "What is the main purpose of PowerPoint?"
+    };
+
+    function submitTest() {
+        clearInterval(timerInterval);
+        let endTime = new Date();
+        let timeTaken = Math.floor((endTime - startTime) / 1000);
+        let minutes = Math.floor(timeTaken / 60);
+        let seconds = timeTaken % 60;
+        let studentName = document.getElementById("studentName").value || "N/A";
+        let testDate = document.getElementById("testDate").value || "N/A";
+
+        const correctAnswersList = {
+            1: "Microsoft",
+            2: [
+                "Spelling and Grammer", "Spell Check", "Proofing", "Spelling & Grammer", "Spelling", "Grammer", "check spelling", "Spelling and Grammar", "Spelling & Grammar", "Grammar and Spelling", "Spelling check", "Grammar check", "Check grammar", "Proofread", "Proofreading", "Spell and grammar check", "Spell checker", "Grammar checker", "Spelling correction", "Check spelling and grammar", "Editor check", "Text proofreading", "Spelling/Grammar check", "Gramar", "Gramur", "Speling", "Speling and gramar", "Spelling and grammer check", "Grammer check", "Check speling"
+            ],
+            3: "Documentation",
+            4: "4",
+            5: "Indentation",
+            6: "Gutter",
+            7: "Ctrl + Shift + >",
+            8: "Ctrl + J",
+            9: "Ctrl + H",
+            10: "Ctrl + F",
+            11: "Ctrl + X",
+            12: "Copy & Paste Formatting",
+            13: "Tabs",
+            14: "Thesaurus",
+            15: "5",
+            16: ["Top", "Up", "Start"],
+            17: ["Bottom", "Down", "End"],
+            18: ["Ctrl + N", "File => New => Blank Document", "Both"],
+            19: "Remove Selection and put it on Clipboard",
+            20: "Thesaurus",
+            21: "Spreadsheet",
+            22: [
+                "Alphabets", "A B C", "ABC", "A, B, C", "Letters", "Capital letters", "Uppercase letters", "English letters", "Column letters", "Alphabet letters", "A B C D", "A to Z", "Alphabetical order", "Alphabetic", "Alpha", "alphabets", "a b c", "abc", "a, b, c", "letter format", "column letters", "excel column letters", "excel alphabets", "alphabet sequence", "columns in letters", "A B C format", "Alphabates", "Alphabits", "Alfabet", "Aplhabets", "Alphabats"
+            ],
+            23: [
+                "Number", "Numbers", "1 2 3", "Numeric", "Digits", "Numerals", "123", "1, 2, 3", "Row numbers", "Integer values", "Whole numbers", "Numeric order", "Numerical", "In numbers", "Row count in numbers", "Number format", "Excel row numbers", "Numeric values", "Rows in digits", "Row indexing", "Counted numerically", "Numaric", "Numric", "Nmber", "Numbres"
+            ],
+            24: "1048576",
+            25: "1",
+            26: [
+                "Ctrl + T", "Control T", "Ctrl T", "Ctrl+T", "control + T", "control+t", "CTRL + T", "CTRL+T", "ctrl+t", "ctrl T", "Insert table shortcut", "Insert table", "Shortcut for insert table", "Create table shortcut", "Make table", "Ctrl T for table", "Insert a table", "Shortcut key to insert a table", "Table shortcut key", "Insert table hotkey", "Table hotkey", "Add table shortcut", "Inserting table shortcut key", "ctrl plus t", "control t for table", "Ctr + T", "Ctl + T", "Cntrl + T", "Ctr T", "Crlt + T"
+            ],
+            27: "=IF(A1>10,\"Yes\",\"No\")",
+            28: "=SUM(A1,A5)",
+            29: "=COUNTIF(A1:A10,\"5\")",
+            30: "=SUMIF(range,criteria,[sum_range])",
+            31: "A1:G1",
+            32: "OK",
+            33: "Formula Bar",
+            34: "F2",
+            35: "Select Column E",
+            36: "COUNTA",
+            37: "COUNTIF",
+            38: "16384",
+            39: [
+                "Alt + h + o + i", "Alt h o i", "alt+h+o+i", "alt+h+o+i", "Alt+H+O+I", "alt + h + o + i", "ALT + H + O + I", "Alt H O I", "Alt + H + O + I", "alt h o i", "alt+H+O+I", "alt H O I", "Alt H O i", "Alt + h + o + I", "Alt+h+o+i", "ALT+H+O+I", "alt h o i key", "Auto fit shortcut", "Autofit column shortcut", "Shortcut for auto fit column", "Shortcut to auto adjust column width", "Fit column shortcut key", "Excel auto fit key", "Excel column autofit shortcut", "Auto resize column shortcut", "Auto column width", "Alt H O I shortcut", "Resize column shortcut", "Shortcut for resizing column", "Autofit width shortcut", "Alt + h + 0 + i", "Alt + h + o + l", "Alt h o l", "alt + h + o + u", "Alt + h + o + 1"
+            ],
+            40: "=COUNT(value1,value2,...)",
+            41: ".pptx",
+            42: "Home",
+            43: "F5",
+            44: ["Ctrl + M", "Click \"New Slide\" in the Home tab"],
+            45: "Shift + F5",
+            46: "Insert",
+            47: "Ctrl + D",
+            48: "Design",
+            49: "Esc",
+            50: "Designing presentations"
+        };
+
+        // Updated JavaScript code for the submitTest() function
+        let totalQuestions = 50;
+        let correctAnswersCount = 0;
+
+        // Check all answers
+        for (let i = 1; i <= totalQuestions; i++) {
+            let selectedAnswer = selectedAnswers[i] || "N/A";
+            let correctAnswer = correctAnswersList[i];
+
+            if (Array.isArray(correctAnswer)) {
+                if (correctAnswer.some(answer => answer.toLowerCase() === selectedAnswer.toLowerCase())) {
+                    correctAnswersCount++;
+                }
+            } else {
+                if (selectedAnswer.trim().toLowerCase() === correctAnswer.toLowerCase()) {
+                    correctAnswersCount++;
+                }
+            }
+        }
+
+        // Calculate the number of incorrect answers
+        let incorrectAnswersCount = totalQuestions - correctAnswersCount;
+
+        // Calculate and display the actual score
+        const percentage = (correctAnswersCount / totalQuestions) * 100;
+        let totalScore = percentage.toFixed(0);
+
+        let resultHTML = `<div style="border: 1px solid #007bff; padding: 20px; border-radius: 10px;">
+            <h3>Test Results</h3>
+            <p><strong>Student Name:</strong> ${studentName}</p>
+            <p><strong>Test Date:</strong> ${testDate}</p>
+            <p><strong>Score:</strong> ${totalScore}%</p>
+            <p><strong>Correct Answers:</strong> ${correctAnswersCount}/${totalQuestions}</p>
+            <p><strong>Incorrect Answers:</strong> ${incorrectAnswersCount}/${totalQuestions}</p>
+            <p><strong>Time Taken:</strong> ${minutes} min ${seconds} sec</p>`;
+
+
+        if (timeTaken < 90 * 60) {
+            resultHTML += `<p><strong>Result:</strong> Well Done! You completed the test before the time ran out.</p>`;
+        } else {
+            resultHTML += `<p><strong>Result:</strong> Time's Up! You did not complete the test within the allotted time.</p>`;
+        }
+
+        resultHTML += `<p style="margin-top: 20px;"><strong>Share your Experience with us, write a review, (Write Your Name, Course, Teacher Name, then your Review) click the link:</strong> <a href="https://www.google.com/search?sca_esv=bb7bcc2179c95097&rlz=1C1FHFK_en-GBPK1102PK1102&sxsrf=AE3TifPTQrlp99WJSPQfpMSpwCTsgTiNPA:1752642953510&si=AMgyJEuzsz2NflaaWzrzdpjxXXRaJ2hfdMsbe_mSWso6src8sydW7IK3WyjBtgIQAf0YWPMw1zZg-1etasAAGI39TKWxvnNsWkjRWctEY4V9Y7DDAzblOMNQBh29-fFxu3AJ_30Nad66GZiKAEFMgmLGzHwwFjey8EnY8jqOV-EsWMSUhZwgfM%3D&q=Computer+Collegiate,+Gulshan+Branch+Reviews&sa=X&ved=2ahUKEwiA5KXlz8COAxXlvycCHX1NGx8Q0bkNegQIJhAE&biw=1440&bih=765" target="_blank" style="color: #007bff; text-decoration: underline;">Computer Collegiate, Gulshan Branch Reviews</a></p></div>`;
+
+        // Loop to show user's answers and correct answers
+        for (let i = 1; i <= totalQuestions; i++) {
+            let selectedAnswer = selectedAnswers[i] || "N/A";
+            let correctAnswer = correctAnswersList[i];
+            let isCorrect = false;
+
+            if (Array.isArray(correctAnswer)) {
+                if (correctAnswer.some(answer => answer.toLowerCase() === selectedAnswer.toLowerCase())) {
+                    isCorrect = true;
+                }
+            } else {
+                if (selectedAnswer.trim().toLowerCase() === correctAnswer.toLowerCase()) {
+                    isCorrect = true;
+                }
+            }
+
+            let userSelectedAnswerHtml = '';
+            let questionStyle = 'style="border: 1px solid #17afeb; padding: 10px; margin: 10px 0; border-radius: 5px;"';
+
+            if (!isCorrect) {
+                userSelectedAnswerHtml = `<p><strong>Your Answer:</strong> <span style="color: red;">${selectedAnswer}</span></p>`;
+                questionStyle = 'style="border: 1px solid red; padding: 10px; margin: 10px 0; border-radius: 5px;"';
+            } else {
+                userSelectedAnswerHtml = `<p><strong>Your Answer:</strong> <span style="color: green;">${selectedAnswer}</span></p>`;
+                questionStyle = 'style="border: 1px solid #28a745; padding: 10px; margin: 10px 0; border-radius: 5px;"';
+            }
+
+            resultHTML += `<div ${questionStyle}>
+                <p><strong>Q${i}:</strong> ${questionTexts[i] || "Question not found."}</p>
+                ${userSelectedAnswerHtml}
+                <p><strong>Correct Answer:</strong> <span style="color: green;">${Array.isArray(correctAnswer) ? correctAnswer.join(', ') : correctAnswer}</span></p>
+            </div>`;
+        }
+
+        document.getElementById("resultCard").innerHTML = resultHTML;
+        document.getElementById("testForm").style.display = "none";
+        document.getElementById("confirmBox").style.display = "none";
+        document.getElementById("resultCard").style.display = "block";
+
+        domtoimage.toJpeg(document.getElementById("resultCard"), {
+            quality: 1,
+        }).then(function(dataUrl) {
+            let link = document.createElement("a");
+            let fileName = `${studentName}_${testDate}_result.jpg`;
+            link.href = dataUrl;
+            link.download = fileName;
+            link.click();
+        });
+    }
+</script>
+</div>
+
+</body>
+</html>
